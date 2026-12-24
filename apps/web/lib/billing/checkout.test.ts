@@ -52,6 +52,7 @@ describe("POST /api/billing/checkout", () => {
       success_url: "http://localhost:3000/api/billing/return?session_id={CHECKOUT_SESSION_ID}",
       cancel_url: "http://localhost:3000/app/billing?checkout=cancelled",
       tax_id_collection: { enabled: true },
+      adaptive_pricing: { enabled: false },
     });
     // A new customer: Stripe creates it, so there is nothing to update yet.
     expect(params.customer_update).toBeUndefined();
@@ -136,6 +137,7 @@ describe("POST /api/billing/checkout", () => {
       client_reference_id: user.id,
       customer_creation: "always",
       tax_id_collection: { enabled: true },
+      adaptive_pricing: { enabled: false },
       metadata: { user_id: user.id, kind: "fixnow", repo: "acme/shop" },
       success_url: "http://localhost:3000/api/billing/return?session_id={CHECKOUT_SESSION_ID}",
     });
@@ -224,6 +226,7 @@ describe("POST /api/billing/reserve", () => {
     expect(res.headers.get("location")).toMatch(/^https:\/\/checkout\.stripe\.com\//);
     const params = stripe.calls.checkout[0]!;
     expect(params).toMatchObject({
+      adaptive_pricing: { enabled: false },
       mode: "payment",
       line_items: [{ price: "price_reservation", quantity: 1 }],
       metadata: { kind: "reservation" },

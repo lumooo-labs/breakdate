@@ -2,6 +2,7 @@
 // Reads env only through lib/env.ts. Never returns or prints a secret value.
 import "server-only";
 import { EnvError, env, isProduction, type EnvKey } from "@/lib/env";
+import { siteUrl } from "@/lib/site";
 
 export type CheckoutPlan = "care" | "agency" | "fixnow";
 export type BillingAction = CheckoutPlan | "reservation" | "portal" | "webhook";
@@ -29,9 +30,19 @@ function read(key: EnvKey): string | undefined {
 /** With a live Stripe key nothing is sold until buyers can see who they pay and how to reach them. */
 const LIVE_SALE_NEEDS: EnvKey[] = ["SUPPORT_EMAIL", "LEGAL_ENTITY_NAME", "LEGAL_COUNTRY"];
 
+/**
+ * A public site never sells with a Stripe test key: anyone could get a paid plan with Stripe's
+ * published test card. A production build on localhost may, so the whole flow can be tested.
+ */
+function testKeyOnPublicSite(): boolean {
+  if (!isProduction() || !/^(sk|rk)_test_/.test(read("STRIPE_SECRET_KEY") ?? "")) return false;
+  return !/^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:|$)/i.test(siteUrl());
+}
+
 /** Names of the variables this action needs that are not set or not valid. Empty when ready. */
 export function missingFor(action: BillingAction): EnvKey[] {
   const sells = action !== "portal" && action !== "webhook";
+  if (sells && testKeyOnPublicSite()) return ["STRIPE_SECRET_KEY"];
   const live = /^(sk|rk)_live_/.test(read("STRIPE_SECRET_KEY") ?? "");
   return [...NEEDS[action], ...(sells && live ? LIVE_SALE_NEEDS : [])].filter((k) => read(k) === undefined);
 }

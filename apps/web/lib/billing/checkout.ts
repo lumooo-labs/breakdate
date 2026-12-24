@@ -125,6 +125,7 @@ export async function handleCheckout(req: Request, deps: BillingDeps = {}): Prom
   // permission to save the business name (and address) on a customer it already knows.
   const tax: Partial<Stripe.Checkout.SessionCreateParams> = {
     tax_id_collection: { enabled: true },
+    ...USD_ONLY,
     ...(customer ? { customer_update: { name: "auto", address: "auto" } } : {}),
   };
 
@@ -177,6 +178,12 @@ export async function handleCheckout(req: Request, deps: BillingDeps = {}): Prom
   return goTo(kind, url);
 }
 
+/**
+ * Charge the US dollar price the site shows. Without this, Stripe converts it to the buyer's
+ * currency with its own fee on top, and a monthly price then moves with the exchange rate.
+ */
+const USD_ONLY = { adaptive_pricing: { enabled: false } } as const;
+
 /** POST /api/billing/reserve  The $5 refundable licence-key reservation. No sign-in; Checkout asks for the email. */
 export async function handleReserve(req: Request, deps: BillingDeps = {}): Promise<Response> {
   const kind = kindOf(req);
@@ -199,6 +206,7 @@ export async function handleReserve(req: Request, deps: BillingDeps = {}): Promi
     mode: "payment",
     line_items: [{ price: priceIdFor("reservation")!, quantity: 1 }],
     ...(user ? { client_reference_id: user.id } : {}),
+    ...USD_ONLY,
     metadata: { kind: "reservation", ...(user ? { user_id: user.id } : {}) },
     payment_intent_data: { metadata: { kind: "reservation" } },
     custom_text: {

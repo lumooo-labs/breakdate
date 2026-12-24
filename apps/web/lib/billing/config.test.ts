@@ -36,6 +36,22 @@ describe("selling with a live Stripe key", () => {
   });
 });
 
+describe("a Stripe test key", () => {
+  it("never sells on a public site, where anyone could pay with the published test card", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    setStripeEnv({ ...LEGAL, NEXT_PUBLIC_SITE_URL: "https://breakdate.dev" });
+    for (const a of ["care", "agency", "fixnow", "reservation"] as const) expect(onSale(a), a).toBe(false);
+    setStripeEnv({ ...LEGAL, NEXT_PUBLIC_SITE_URL: "https://localhost.example.com" });
+    expect(onSale("care")).toBe(false);
+  });
+
+  it("works in a production build on your own machine", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    setStripeEnv({ NEXT_PUBLIC_SITE_URL: "http://localhost:3000" });
+    expect(onSale("care")).toBe(true);
+  });
+});
+
 describe("paid buttons", () => {
   const show = () =>
     [PlanCards({ foundingLeft: null }), createElement(PlanButton, { plan: "care", children: "Start Care" }), createElement(ReserveButton, null, "Reserve")]

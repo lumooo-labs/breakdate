@@ -72,7 +72,7 @@ export default async function BillingPage({ searchParams }: { searchParams: Sear
   const canBuy = (p: "care" | "agency" | "fixnow") => available[p] && (p === "fixnow" ? !plan.privateRepos : !subscription);
   const showContinue = Boolean(picked && !checkout && (!error || foundingGone) && canBuy(picked));
   const now = Date.now();
-  const newPass = ent.fixNowPasses.some((p) => now - p.paidAt.getTime() < 3_600_000);
+  const newPass = ent.fixNowPasses.find((p) => now - p.paidAt.getTime() < 3_600_000);
 
   return (
     <div className={`container ${styles.page}`}>
@@ -99,7 +99,9 @@ export default async function BillingPage({ searchParams }: { searchParams: Sear
             </Callout>
           ) : newPass ? (
             <Callout tone="success" role="status" title="Thank you">
-              Your Fix-now pass is ready. Pick its private repo below, or add the repo from Add project.
+              {newPass.repoFullName
+                ? `Your Fix-now pass for ${newPass.repoFullName} is ready. Add the repo from Add project.`
+                : "Your Fix-now pass is ready. Pick its private repo below, or add the repo from Add project."}
             </Callout>
           ) : (
             <Callout tone="success" role="status" title="Thank you">
