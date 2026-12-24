@@ -1,0 +1,13 @@
+.wrap {
+  padding-top: var(--space-16);
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}

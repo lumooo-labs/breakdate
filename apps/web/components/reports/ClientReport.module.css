@@ -1,0 +1,315 @@
+/*
+ * Client report: one white sheet, ready to print. Owner: web-billing-reports. Tokens only, plus
+ * two custom properties an Agency report sets from its validated accent colour: --report-accent
+ * and --report-on-accent. The accent is used for the band at the top only, never for text, so any
+ * colour stays readable. Red always means a break date, whatever the accent is.
+ */
+
+.report {
+  --accent: var(--report-accent, var(--color-ink));
+  display: grid;
+  gap: var(--space-12);
+  width: calc(100% - 2 * var(--gutter));
+  max-width: 60rem;
+  margin: clamp(1rem, 4vw, 3rem) auto clamp(2rem, 6vw, 5rem);
+  padding: clamp(1.25rem, 5vw, 4rem);
+  padding-top: clamp(1.25rem, 3vw, 2rem);
+  border-top: 12px solid var(--accent);
+  background: var(--color-surface);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+}
+
+.brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+
+.logo {
+  display: block;
+  width: auto;
+  max-width: 14rem;
+  max-height: var(--space-12);
+  object-fit: contain;
+}
+
+.agency {
+  font-weight: 600;
+}
+
+.made {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.months {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+  margin-top: calc(-1 * var(--space-6));
+  font-size: var(--text-sm);
+}
+
+.months a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+
+.months a[aria-current="page"] {
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.months button {
+  margin-left: auto;
+}
+
+/* The answer first: whose report, the one sentence to take away, then the detail. */
+.answer {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.title {
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: var(--leading-snug);
+  overflow-wrap: anywhere;
+}
+
+.headline {
+  max-width: 14ch;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 1.4rem + 4vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.summary {
+  display: grid;
+  gap: var(--space-2);
+  max-width: var(--measure);
+  margin-top: var(--space-2);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.section > h2 {
+  font-size: var(--text-xl);
+}
+
+.board {
+  --cols: minmax(8rem, 12rem) minmax(0, 1fr);
+}
+
+.scale,
+.app {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: var(--space-2) var(--space-6);
+}
+
+.scale {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.scale > * {
+  grid-column: 2;
+}
+
+.apps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app {
+  padding-block: var(--space-3);
+}
+
+.app + .app {
+  border-top: var(--rule);
+}
+
+.appName {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: var(--leading-snug);
+  overflow-wrap: anywhere;
+}
+
+.small {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.what {
+  display: block;
+  font-weight: 600;
+}
+
+.where {
+  display: block;
+  margin-top: var(--space-1);
+}
+
+.source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+.model {
+  white-space: nowrap;
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.footer {
+  display: grid;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: var(--rule);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.footer p {
+  max-width: 75ch;
+}
+
+.madeWith {
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 40rem) {
+  .model {
+    white-space: normal;
+  }
+
+  .report {
+    width: 100%;
+    margin-block: 0;
+  }
+
+  .board {
+    --cols: minmax(0, 1fr);
+  }
+
+  .scale {
+    display: none;
+  }
+}
+
+/* Preview of a report the owner cannot send yet. Printed too, unlike the dashboard notices. */
+.previewNotice {
+  padding: var(--space-3) var(--space-4);
+  border: var(--space-0-5) dashed var(--color-changes-border);
+  border-radius: var(--radius);
+  background: var(--color-changes-bg);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+/* Only on paper: the preview text across each printed page. */
+.watermark {
+  display: none;
+}
+
+@media print {
+  .report {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: var(--space-4) 0 0;
+    gap: var(--space-8);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .section > h2 {
+    break-after: avoid;
+  }
+
+  .headline {
+    max-width: none;
+    font-size: var(--text-3xl);
+  }
+
+  .app {
+    break-inside: avoid;
+  }
+
+  .report tr {
+    break-inside: avoid;
+  }
+
+  /* On paper a link cannot be clicked: print where each source points. */
+  .source a::after {
+    content: " " attr(href);
+    font-size: var(--text-xs);
+    overflow-wrap: anywhere;
+  }
+
+  .madeWith a::after {
+    content: " (" attr(href) ")";
+  }
+
+  .report a {
+    color: inherit;
+  }
+
+  .previewNotice {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* position: fixed repeats on every printed page in Chromium, Firefox and Safari. */
+  .watermark {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .watermark span {
+    max-width: 80%;
+    transform: rotate(-30deg);
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: 600;
+    line-height: var(--leading-snug);
+    text-align: center;
+    color: var(--color-text);
+    opacity: 0.18;
+  }
+}

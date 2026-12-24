@@ -1,0 +1,31 @@
+{
+  "name": "breakdate-monorepo",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Breakdate: know the date your AI app breaks, and fix it first.",
+  "license": "SEE LICENSE IN LICENSING.md",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npm run build -w @breakdate/data --if-present && npm run build -w @breakdate/core --if-present && npm run build -w breakdate --if-present && npm run build -w @breakdate/action --if-present && npm run build -w @breakdate/web --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test:switchlist": "npm test --prefix lists/switchlist",
+    "test:docs": "vitest run --config .github/scripts/vitest.config.mjs",
+    "test:all": "npm test && npm run test:switchlist && npm run test:docs",
+    "typecheck:extra": "npm run typecheck --prefix lists/switchlist",
+    "switchlist": "node lists/switchlist/scripts/generate.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "tsup": "^9.0.0",
+    "@types/node": "^22.0.0"
+  }
+}

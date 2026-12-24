@@ -1,0 +1,76 @@
+# Weekly: rebuild the Switch List (README, calendar, feed, email) from the dataset and open a pull
+# request as the Breakdate bot app. Never pushes to main; a person merges after CI passes.
+name: Switch List weekly
+
+on:
+  schedule:
+    - cron: "37 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: switchlist-weekly
+  cancel-in-progress: false
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build @breakdate/data
+        run: npm run build -w @breakdate/data
+
+      - name: Regenerate the Switch List
+        run: node lists/switchlist/scripts/generate.mjs --today "$(date -u +%F)"
+
+      - name: Anything to change?
+        id: diff
+        run: |
+          if git diff --quiet -- lists/switchlist; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/create-github-app-token@v3
+        if: steps.diff.outputs.changed == 'true'
+        id: bot
+        with:
+          client-id: ${{ vars.BOT_CLIENT_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+          repositories: breakdate
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Open a pull request as the bot
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
+          SLUG: ${{ steps.bot.outputs.app-slug }}
+        run: |
+          set -euo pipefail
+          day="$(date -u +%F)"
+          branch="switchlist/$day"
+          bot_id="$(gh api "/users/${SLUG}%5Bbot%5D" --jq .id)"
+          git config user.name "${SLUG}[bot]"
+          git config user.email "${bot_id}+${SLUG}[bot]@users.noreply.github.com"
+          # The token stays in GH_TOKEN. The helper hands it to git; it is never put in a URL.
+          git config credential.https://github.com.helper \
+            '!f() { test "$1" = get || exit 0; echo username=x-access-token; echo "password=$GH_TOKEN"; }; f'
+          git checkout -q -b "$branch"
+          git add lists/switchlist
+          git commit -q -m "Switch List: week of $day"
+          git push -q origin "HEAD:refs/heads/$branch"
+          gh pr create --repo lumooo-labs/breakdate --base main --head "$branch" \
+            --title "Switch List: week of $day" \
+            --body "Regenerated with node lists/switchlist/scripts/generate.mjs --today $day. Merge after CI passes."

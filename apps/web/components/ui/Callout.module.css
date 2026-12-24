@@ -1,0 +1,42 @@
+/* A tinted strip. The title carries the tone in words; the tint is second. */
+.callout {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-6);
+  background: var(--tone-bg);
+  color: var(--color-text);
+}
+
+.title {
+  font-weight: 600;
+  color: var(--tone-text);
+  line-height: var(--leading-snug);
+}
+
+.body > * + * {
+  margin-top: var(--space-2);
+}
+
+.info {
+  --tone-text: var(--color-info);
+  --tone-bg: var(--color-info-bg);
+  --tone-border: var(--color-info-border);
+}
+
+.warning {
+  --tone-text: var(--color-changes);
+  --tone-bg: var(--color-changes-bg);
+  --tone-border: var(--color-changes-border);
+}
+
+.danger {
+  --tone-text: var(--color-breaks);
+  --tone-bg: var(--color-breaks-bg);
+  --tone-border: var(--color-breaks-border);
+}
+
+.success {
+  --tone-text: var(--color-safe);
+  --tone-bg: var(--color-safe-bg);
+  --tone-border: var(--color-safe-border);
+}

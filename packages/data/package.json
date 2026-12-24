@@ -1,0 +1,26 @@
+{
+  "name": "@breakdate/data",
+  "version": "0.1.0",
+  "description": "Dated breakages for AI apps: model shutdowns, endpoint retirements, service shutdowns, price changes. Every entry has a source.",
+  "license": "MIT",
+  "author": "Lumooo Labs",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./events.json": "./dist/events.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --clean && tsc -p tsconfig.build.json && node scripts/export-json.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "check-sources": "node scripts/check-sources.mjs"
+  }
+}

@@ -1,0 +1,582 @@
+/* Web checker result, error and loading views. Owner: web-checker. Tokens only (app/globals.css). */
+
+.page {
+  display: grid;
+  gap: var(--section);
+  padding-top: clamp(1rem, 2.5vw, 2rem);
+}
+
+/* Top of the result page: the repo as a small heading, the verdict as the big one, then the date
+   block. The commit and the re-check button follow, because they matter only after the answer. */
+.top {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.head {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.eyebrow {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.repo {
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  letter-spacing: 0;
+  line-height: var(--leading-snug);
+  overflow-wrap: anywhere;
+}
+
+.verdict {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-8) clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.verdictText {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.verdictTitle {
+  font-size: var(--text-display);
+  line-height: 0.98;
+}
+
+.leaf {
+  min-width: 20rem;
+}
+
+.lead {
+  max-width: 40rem;
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+}
+
+.actions > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+
+.headMeta button {
+  padding-inline: 0;
+}
+
+.headMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  padding-top: var(--space-4);
+  border-top: var(--rule-strong);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.checked {
+  max-width: var(--measure);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.checked > * + * {
+  margin-top: var(--space-2);
+}
+
+/* Sections */
+
+.sectionTop {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.sub {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  min-width: 0;
+}
+
+.sub > h2 {
+  font-size: var(--text-xl);
+}
+
+.end {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: var(--space-12) clamp(2rem, 5vw, 5rem);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.sectionIntro {
+  max-width: var(--measure);
+  color: var(--color-text-muted);
+}
+
+/* One group per date and event, ruled like a timetable. */
+
+.group {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: var(--space-4) var(--space-8);
+  padding-top: var(--space-6);
+  border-top: var(--rule-strong);
+}
+
+.when {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.date {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+}
+
+.groupBody {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.groupTitle {
+  overflow-wrap: anywhere;
+}
+
+.counts {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.todo {
+  display: grid;
+  gap: var(--space-2);
+  max-width: var(--measure);
+}
+
+.todoLabel {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.sources {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.where {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+/* A path or a name keeps its words whole; only one longer than the cap breaks. */
+.findingTable .where {
+  display: inline-block;
+  max-width: 22rem;
+  overflow-wrap: break-word;
+}
+
+.findingTable td:has(.where) {
+  min-width: 15rem;
+}
+
+.findingTable code {
+  overflow-wrap: break-word;
+}
+
+.message {
+  min-width: 16rem;
+}
+
+/* A finding's own date. The table shows it once per heading row, so only the phone layout needs it. */
+.rowDate {
+  display: none;
+}
+
+.more {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* Fix preview and manual steps */
+
+/* The summary is the diff's own title bar. */
+.details {
+  background: var(--n-900);
+  color: var(--n-0);
+}
+
+.details > summary:focus-visible {
+  outline-color: var(--n-0);
+  outline-offset: -3px;
+}
+
+.details > summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: var(--space-2) var(--space-4);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.detailsBody {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.detailsBody > .note {
+  color: var(--n-300);
+  padding: 0 var(--space-4) var(--space-3);
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding-left: var(--space-6);
+  max-width: var(--measure);
+}
+
+.steps > li {
+  padding-left: var(--space-1);
+}
+
+.steps > li > * + * {
+  margin-top: var(--space-1);
+}
+
+/* Next steps */
+
+/* Two things to do now, side by side; the quieter three under them without boxes. */
+.steps2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 2px;
+}
+
+.steps2 > :global(.on-ink) {
+  background: var(--color-bg);
+}
+
+.extras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: var(--space-8) clamp(1.5rem, 3vw, 3rem);
+  padding-top: var(--space-6);
+}
+
+.cardBody {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.cardBody > figure {
+  justify-self: stretch;
+}
+
+.note {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.badgePreview {
+  display: block;
+  height: 1.25rem;
+  width: auto;
+}
+
+/* Error view */
+
+.problem {
+  display: grid;
+  gap: var(--space-6);
+  padding-top: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.options {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: var(--space-6);
+  max-width: var(--measure);
+}
+
+/* Landing view of /check */
+
+.intro {
+  display: grid;
+  gap: var(--space-6);
+  padding-top: clamp(1.5rem, 3.5vw, 3rem);
+  padding-bottom: var(--space-12);
+}
+
+.introTitle {
+  font-size: var(--text-display);
+  line-height: 1.02;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-6) var(--space-8);
+  margin: 0;
+  padding: var(--space-8) 0 0;
+  border-top: var(--rule-strong);
+  list-style: none;
+}
+
+.facts h2 {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: 600;
+  letter-spacing: 0;
+  margin-bottom: var(--space-1);
+}
+
+.facts p {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* Loading */
+
+/* Looks like an h1. The result that follows has the real one. */
+.loadingTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+}
+
+.loading {
+  display: grid;
+  gap: var(--space-4);
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-16);
+}
+
+.progress {
+  position: relative;
+  height: var(--space-0-5);
+  max-width: 24rem;
+  overflow: hidden;
+  background: var(--color-border);
+}
+
+.progress::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 30%;
+  background: var(--color-accent);
+  animation: slide 1.4s var(--ease) infinite;
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(340%);
+  }
+}
+
+@media (max-width: 52rem) {
+  .verdict {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .leaf {
+    min-width: 0;
+  }
+
+  .group {
+    grid-template-columns: 1fr;
+  }
+
+  .when {
+    grid-auto-flow: column;
+    justify-content: start;
+    align-items: baseline;
+    gap: var(--space-4);
+  }
+}
+
+@media print {
+  .actions,
+  .end {
+    display: none;
+  }
+}
+
+/* A one-button GET form inside text or an action row ("Check the latest commit"). */
+.inlineForm {
+  display: inline-flex;
+  margin: 0;
+}
+
+/* Paid options under a result and at the end of its full-list pages ("Fix it or hand it off"). */
+.paidBody {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--measure);
+}
+
+.paidLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+
+.paid {
+  padding-top: var(--space-8);
+  border-top: var(--rule);
+}
+
+/* The paid option under a private or missing repo. */
+.offer {
+  max-width: var(--measure);
+  padding: var(--space-6);
+  background: var(--color-surface);
+}
+
+/* Full-list pages (findings, steps): heading rows inside the findings table, and the pager. */
+.runHead {
+  font-weight: 400 !important;
+  background: var(--color-sunken);
+  padding-left: var(--space-2) !important;
+  overflow-wrap: anywhere;
+}
+
+.runHead time {
+  font-weight: 600;
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.pager a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3) var(--space-4);
+}
+
+.filter > :first-child {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+
+/*
+ * Findings tables on a phone: under 40rem each finding is one block (severity and file:line, what
+ * was found, what breaks, its date, then what to do), so nothing scrolls sideways. Heading rows stay
+ * as shaded lines above their findings. The column headings are hidden: each block reads on its own.
+ */
+@media (max-width: 40rem) {
+  .findingTable,
+  .findingTable tbody,
+  .findingTable tr,
+  .findingTable td,
+  .findingTable th {
+    display: block;
+  }
+
+  .findingTable thead {
+    display: none;
+  }
+
+  .findingTable tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--space-1) var(--space-3);
+    padding: var(--space-3) 0;
+    border-bottom: var(--rule);
+    overflow-wrap: anywhere;
+  }
+
+  .findingTable tr:has(> th) {
+    padding: 0;
+  }
+
+  .findingTable tr > td,
+  .findingTable tr > th {
+    padding: 0;
+    border: 0;
+  }
+
+  .findingTable tr > td:nth-child(n + 3),
+  .findingTable tr > th {
+    grid-column: 1 / -1;
+  }
+
+  .findingTable tr > th {
+    padding: var(--space-2) !important;
+  }
+
+  .findingTable .message,
+  .findingTable td:has(.where) {
+    min-width: 0;
+  }
+
+  .findingTable .where {
+    padding-block: 0.7rem;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .findingTable code {
+    overflow-wrap: anywhere;
+  }
+
+  .rowDate {
+    display: block;
+    margin-top: var(--space-1);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+}

@@ -1,0 +1,165 @@
+/* Shared layout for the public pages. Owner: web-public. Tokens only. */
+
+.page {
+  padding-top: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 48rem;
+  padding-bottom: var(--space-8);
+}
+
+.after {
+  padding-top: var(--space-4);
+}
+
+.lead {
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+.section {
+  padding-top: var(--section);
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+}
+
+.small {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.measure {
+  max-width: var(--measure);
+}
+
+/* Ruled rows: the timetable look. */
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--rule-strong);
+}
+
+.rows > li {
+  padding-block: var(--space-4);
+  border-bottom: var(--rule);
+}
+
+/* A label column and a content column; stacks on phones. */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: var(--space-2) var(--space-8);
+  align-items: start;
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+/* Two sections side by side when there is room. */
+.pair {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+  gap: var(--section) clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.inlineList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sources {
+  margin: 0;
+  padding-left: var(--space-6);
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+.checked {
+  color: var(--color-text-muted);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-2) var(--space-6);
+  margin: 0;
+}
+
+.facts dt {
+  color: var(--color-text-muted);
+}
+
+.facts dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.serifDate {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: var(--tracking-display);
+}
+
+@media (max-width: 52rem) {
+  .split,
+  .grid2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 30rem) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .facts dd {
+    margin-bottom: var(--space-2);
+  }
+}
+
+/* A heading inside a ruled row: document level h2, visual size of h3. */
+.rowTitle {
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: var(--leading-snug);
+}
+
+/* Links that stand on their own are full tap targets. */
+.sectionHead > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+}

@@ -1,0 +1,201 @@
+/* Landing page. Owner: web-public. */
+
+/* Copy on the left; the planner runs off to the right edge of the window. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 33rem) minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+  padding-top: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.copy {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.title {
+  font-size: clamp(2.75rem, 1.35rem + 5.1vw, 5.75rem);
+  line-height: 0.98;
+}
+
+.fact {
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+  max-width: 34rem;
+}
+
+.model {
+  white-space: nowrap;
+}
+
+.fact strong {
+  font-weight: 600;
+  color: var(--color-breaks);
+}
+
+.note {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.plannerWrap {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  margin-right: calc(-1 * max(var(--gutter), (100vw - var(--container)) / 2));
+}
+
+.plannerNote {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  padding-right: var(--gutter);
+}
+
+/* What comes back: the sentence, then the real diff. */
+.back {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-6) clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  padding-top: var(--section);
+}
+
+.backText {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* Client work: the paid part, on ink. */
+.clients {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-8) clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  margin-top: var(--section);
+  padding-block: clamp(3rem, 1.5rem + 5vw, 5.5rem);
+}
+
+.clientsText {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.clientsText h2 {
+  font-size: var(--text-3xl);
+}
+
+.clientsActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  padding-top: var(--space-2);
+}
+
+.clientsPrice {
+  color: var(--color-text-muted);
+}
+
+/* Next dates: three cells in a row. */
+.dates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dates > li {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-6);
+  background: var(--color-surface);
+}
+
+.dateHead {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.dateHead time {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.1;
+}
+
+.what {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: var(--leading-snug);
+}
+
+.never {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8) clamp(2rem, 5vw, 5rem);
+}
+
+.never h3 {
+  margin-bottom: var(--space-3);
+}
+
+.never ul {
+  margin: 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.end {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+  gap: var(--space-12) clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.watch {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+  padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+  background: var(--color-surface);
+}
+
+@media (max-width: 62rem) {
+  .hero,
+  .back,
+  .clients {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero {
+    padding-top: var(--space-4);
+    gap: var(--space-8);
+  }
+
+  .copy {
+    gap: var(--space-4);
+  }
+}
+
+@media (max-width: 52rem) {
+  .dates,
+  .never {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.clientsActions > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+}

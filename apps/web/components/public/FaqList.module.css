@@ -1,0 +1,53 @@
+.list {
+  border-top: var(--rule-strong);
+  max-width: var(--measure);
+}
+
+.item {
+  border-bottom: var(--rule);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--tap);
+  padding-block: var(--space-3);
+  cursor: pointer;
+  list-style: none;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A plus that turns into a minus: shape, not colour, shows the state. */
+.summary::after {
+  content: "+";
+  flex: none;
+  width: 1.5rem;
+  text-align: center;
+  font-size: var(--text-lg);
+  line-height: 1;
+  color: var(--color-text-muted);
+}
+
+.item[open] > .summary::after {
+  content: "\2212";
+}
+
+.question {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: var(--leading-snug);
+}
+
+.answer {
+  display: grid;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  color: var(--color-text);
+}

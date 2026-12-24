@@ -1,0 +1,55 @@
+name: "Breakdate"
+description: "Find the lines that break when AI models shut down, with the date and source. Annotates PRs and can fail the build."
+author: "Lumooo Labs"
+
+branding:
+  icon: "calendar"
+  color: "orange"
+
+inputs:
+  path:
+    description: "Folder to scan, relative to the repository root. It must be inside the checkout."
+    required: false
+    default: "."
+  fail-within:
+    description: "Fail the step when a line breaks within this many days, or has already broken, for example 30d or 4w. Empty means never fail."
+    required: false
+    default: ""
+  within:
+    description: "Only report break dates within this many days, for example 90d. Dates already past, and lines that make fail-within fail, are always reported. Empty means every date."
+    required: false
+    default: ""
+  ignore:
+    description: "Paths to skip, relative to path. One per line or separated by commas, like tests/fixtures or examples/**. A name without a slash matches that folder or file anywhere. Same patterns as the CLI's --ignore."
+    required: false
+    default: ""
+  include-docs:
+    description: "Also scan Markdown and text files (true or false)."
+    required: false
+    default: "false"
+  sarif:
+    description: "Write a SARIF file to this path inside the checkout, for GitHub code scanning. Empty means no SARIF file."
+    required: false
+    default: ""
+  summary:
+    description: "Write a job summary table grouped by date (true or false)."
+    required: false
+    default: "true"
+  tips:
+    description: "End the job summary with one line about free email alerts from breakdate.dev (true or false)."
+    required: false
+    default: "true"
+
+outputs:
+  earliest-date:
+    description: "The first date a reported line breaks, as YYYY-MM-DD. Empty when nothing breaks."
+  days-left:
+    description: "Days from today (UTC) to earliest-date. Negative when the date is past. Empty when nothing breaks."
+  findings:
+    description: "Number of reported findings of any kind."
+  breaking:
+    description: "Number of reported lines that stop working on a break date."
+
+runs:
+  using: "node24"
+  main: "dist/index.js"

@@ -1,0 +1,145 @@
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-6);
+  min-height: 4rem;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: var(--tracking-display);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.logo:hover {
+  color: var(--color-text);
+}
+
+.nav {
+  flex: 1 1 auto;
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 4rem;
+  padding: 0 var(--space-4);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.link:hover {
+  color: var(--color-text);
+}
+
+/* The section in view is a filled cell. */
+.link[aria-current="page"] {
+  background: var(--n-50);
+  color: var(--n-900);
+  font-weight: 600;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-left: auto;
+  font-size: var(--text-sm);
+}
+
+.login {
+  color: var(--color-text-muted);
+  max-width: 14rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.signout {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.main {
+  padding-bottom: var(--space-24);
+}
+
+/* One quiet line. The marketing footer stays on the public site. */
+.foot {
+  border-top: var(--rule);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.footInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-6);
+  padding-block: var(--space-3);
+}
+
+.footInner p {
+  margin-right: auto;
+}
+
+.footInner a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: inherit;
+}
+
+/* Phones: logo and account on the first row, the sections scroll on the second. */
+@media (max-width: 54rem) {
+  .nav {
+    /* It scrolls sideways: a position keeps visually hidden children from widening the page. */
+    position: relative;
+    order: 3;
+    flex: 0 0 auto;
+    width: calc(100% + 2 * var(--gutter));
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: calc(var(--gutter) - var(--space-3));
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .link {
+    min-height: var(--tap);
+    padding-inline: var(--space-3);
+  }
+
+  .login {
+    display: none;
+  }
+}

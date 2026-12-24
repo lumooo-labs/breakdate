@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.next/
+out/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+.research/
+.DS_Store
+*.tsbuildinfo
+.vercel/
+tmp/
+
+# GitHub App keys
+*.pem
+*-app.env
+breakdate-*-app.json

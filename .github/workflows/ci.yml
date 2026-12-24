@@ -1,0 +1,62 @@
+# Build, typecheck and test every package on Node 22. Read-only: this workflow never writes to the repo.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Build, typecheck and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      BREAKDATE_NO_TIPS: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      # Each package uses the built output of the ones before it.
+      - name: Build @breakdate/data
+        run: npm run build -w @breakdate/data
+      - name: Check the Switch List matches the data
+        run: node lists/switchlist/scripts/generate.mjs --check
+      - name: Build @breakdate/core
+        run: npm run build -w @breakdate/core
+      - name: Build the CLI (breakdate)
+        run: npm run build -w breakdate
+      - name: Build the action (@breakdate/action)
+        run: npm run build -w @breakdate/action
+      - name: Build the web app (@breakdate/web)
+        run: npm run build -w @breakdate/web
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+      - name: Test the Switch List
+        run: npm test --prefix lists/switchlist
+
+      - name: Check the docs (README dataset table, licences, links)
+        run: npx vitest run --config .github/scripts/vitest.config.mjs

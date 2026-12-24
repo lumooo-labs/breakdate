@@ -1,0 +1,20 @@
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+  background: var(--color-surface);
+}
+
+.title {
+  font-size: var(--text-2xl);
+}
+
+.body {
+  max-width: var(--measure);
+  color: var(--color-text-muted);
+}
+
+.action {
+  margin-top: var(--space-2);
+}

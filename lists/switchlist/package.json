@@ -1,0 +1,15 @@
+{
+  "name": "@breakdate/switchlist",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Switch List: upcoming switch-offs, price changes and free-tier cuts for AI models and developer services, with a source for every date.",
+  "license": "CC-BY-4.0",
+  "author": "Lumooo Labs",
+  "type": "module",
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "check": "node scripts/generate.mjs --check",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  }
+}

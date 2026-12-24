@@ -1,0 +1,64 @@
+name: False positive
+description: Breakdate flagged a line that is fine.
+title: "False positive: "
+labels: ["false positive"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks. A short example we can run is the most useful thing you can send. Remove keys, tokens and private details before you paste code.
+
+        To skip a path while we look at it: `npx breakdate check --ignore <glob>`.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did you see it?
+      options:
+        - CLI (npx breakdate)
+        - GitHub Action
+        - Web checker on breakdate.dev
+        - Dashboard on breakdate.dev
+        - Agent skill
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The first line of the output, or the output of `npx breakdate --version`. Please try the latest version first.
+    validations:
+      required: true
+  - type: textarea
+    id: finding
+    attributes:
+      label: The finding
+      description: Paste the line from the report, with the file, line, column and message.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: The code
+      description: The flagged line and a few lines around it, or a link to it in a public repo.
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: why
+    attributes:
+      label: Why is it fine?
+      options:
+        - It is not a model ID (a word, a path, a version number)
+        - It is a model from a provider that is not shutting it down
+        - The date or the provider is wrong
+        - The file should be skipped (generated, vendored, test data)
+        - The suggested fix is wrong for this code
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Anything that helps, such as the provider your code really calls.

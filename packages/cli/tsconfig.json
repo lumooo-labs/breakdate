@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "..",
+    "noEmit": true,
+    "types": ["node"],
+    "paths": { "@breakdate/core": ["../core/src/index.ts"], "@breakdate/data": ["../data/src/index.ts"] }
+  },
+  "include": ["src", "test"],
+  "exclude": ["test/fixtures"]
+}

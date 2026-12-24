@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "buildCommand": "cd ../.. && npm run build -w @breakdate/data && npm run build -w @breakdate/core && npm run build -w @breakdate/web",
+  "crons": [
+    { "path": "/api/cron/alerts", "schedule": "0 7 * * *" },
+    { "path": "/api/cron/scan", "schedule": "0 * * * *" }
+  ]
+}

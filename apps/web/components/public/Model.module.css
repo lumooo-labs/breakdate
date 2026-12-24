@@ -1,0 +1,83 @@
+/* /models/[id]. Owner: web-public. */
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-6) var(--space-12);
+  align-items: start;
+}
+
+.title {
+  overflow-wrap: anywhere;
+}
+
+.id {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  letter-spacing: 0;
+}
+
+.dateBlock {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  min-width: 14rem;
+  padding: var(--space-4) var(--space-6);
+  border: var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.dateLabel {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.bigDate {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+}
+
+.platforms {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--rule-strong);
+}
+
+.platform {
+  display: grid;
+  grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+  gap: var(--space-2) var(--space-6);
+  padding-block: var(--space-4);
+  border-bottom: var(--rule);
+}
+
+.platformBody {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  max-width: var(--measure);
+}
+
+.related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 52rem) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .platform {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

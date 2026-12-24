@@ -1,0 +1,127 @@
+# Build the GitHub Action from packages/action and release it to lumooo-labs/breakdate-action as the
+# Breakdate Bot: commit action.yml, README.md, LICENSE and dist/, tag vX.Y.Z, move the vX tag, publish a
+# GitHub release. Runs only when started by hand.
+name: Release the GitHub Action
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release, for example 0.1.0. The major tag (v0) moves to it."
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-action
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: action-release
+    timeout-minutes: 20
+    steps:
+      - name: Check the version format
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          if ! printf '%s' "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "Use a version like 0.1.0, without a leading v." >&2
+            exit 1
+          fi
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Install
+        run: npm ci
+
+      - name: Build and test the action
+        run: |
+          npm run build -w @breakdate/data
+          npm run build -w @breakdate/core
+          npm test -w @breakdate/action
+          # A clean build last, so the released dist/ is exactly what tsup makes.
+          npm run build -w @breakdate/action
+
+      # stage-release.mjs copies action.yml, README.md, the MIT LICENSE and dist/ (index.js and the
+      # bundled packages' licences). The release repo must carry the LICENSE: stop if it is missing.
+      - name: Stage the release files
+        run: |
+          node packages/action/scripts/stage-release.mjs "$RUNNER_TEMP/release"
+          grep -q '^MIT License$' "$RUNNER_TEMP/release/LICENSE"
+          grep -q 'Copyright (c) 2026 Lumooo Labs' "$RUNNER_TEMP/release/LICENSE"
+          ls -R "$RUNNER_TEMP/release"
+
+      - uses: actions/create-github-app-token@v3
+        id: bot
+        with:
+          client-id: ${{ vars.BOT_CLIENT_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+          repositories: breakdate-action
+
+      - name: Commit, tag and push as the bot
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
+          SLUG: ${{ steps.bot.outputs.app-slug }}
+          VERSION: ${{ inputs.version }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          bot_id="$(gh api "/users/${SLUG}%5Bbot%5D" --jq .id)"
+          git config --global user.name "${SLUG}[bot]"
+          git config --global user.email "${bot_id}+${SLUG}[bot]@users.noreply.github.com"
+          # The token stays in GH_TOKEN. The helper hands it to git; it is never put in a URL.
+          git config --global credential.https://github.com.helper \
+            '!f() { test "$1" = get || exit 0; echo username=x-access-token; echo "password=$GH_TOKEN"; }; f'
+
+          remote="https://github.com/lumooo-labs/breakdate-action.git"
+          git init -q -b main "$RUNNER_TEMP/action-repo"
+          cd "$RUNNER_TEMP/action-repo"
+          git remote add origin "$remote"
+          if git ls-remote --exit-code --heads origin main >/dev/null 2>&1; then
+            git fetch -q origin main
+            git checkout -q -B main FETCH_HEAD
+            git fetch -q --tags origin
+          fi
+          if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" >/dev/null 2>&1; then
+            echo "Tag v$VERSION already exists in lumooo-labs/breakdate-action." >&2
+            exit 1
+          fi
+
+          # The release repo holds only built files: replace everything with the staged copy.
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -R "$RUNNER_TEMP/release/." .
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No file changes since the last release. Tagging the current commit."
+          else
+            git commit -q -m "Release v$VERSION" -m "Built from lumooo-labs/breakdate@$SOURCE_SHA."
+          fi
+
+          major="v${VERSION%%.*}"
+          git tag -a "v$VERSION" -m "v$VERSION"
+          git tag -f -a "$major" -m "$major, currently v$VERSION"
+          git push -q origin HEAD:main
+          git push -q origin "refs/tags/v$VERSION"
+          git push -q --force origin "refs/tags/$major"
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          gh release create "v$VERSION" \
+            --repo lumooo-labs/breakdate-action \
+            --verify-tag \
+            --title "v$VERSION" \
+            --notes "Built from lumooo-labs/breakdate@${GITHUB_SHA}. Use it with: uses: lumooo-labs/breakdate-action@v${VERSION%%.*}"

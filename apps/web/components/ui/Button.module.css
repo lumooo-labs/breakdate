@@ -1,0 +1,101 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  padding: var(--space-2) var(--space-6);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 600;
+  font-size: var(--text-base);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease),
+    border-color var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease);
+}
+
+.button:hover {
+  text-decoration: none;
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.sm {
+  min-height: var(--tap);
+  padding: var(--space-1) var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.full {
+  width: 100%;
+}
+
+/* Primary: solid ink. One per view. */
+.primary {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+.primary:hover {
+  background: var(--color-ink-hover);
+  color: var(--color-on-ink);
+}
+
+/* Secondary: an ink outline. */
+.secondary {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-text);
+}
+
+.secondary:hover {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+/* Tertiary: looks like a link, keeps the button's hit area. */
+.ghost {
+  padding-inline: var(--space-2);
+  background: transparent;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.ghost:hover {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* Danger: only for the confirming step of something destructive. */
+.danger {
+  background: var(--color-breaks-block);
+  color: var(--color-on-breaks);
+}
+
+.danger:hover {
+  background: var(--red-600);
+  color: var(--color-on-breaks);
+}
+
+.button:disabled,
+.button[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Busy keeps its colour: the label change ("Checking...") is the signal. */
+.button[aria-busy="true"] {
+  cursor: progress;
+  opacity: 0.85;
+}

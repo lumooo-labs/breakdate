@@ -1,0 +1,14 @@
+/* Notices on the shared report route. Owner: web-billing-reports. Tokens only. */
+.notice {
+  display: grid;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: calc(var(--container-narrow) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: var(--space-16) var(--gutter);
+}
+
+.notice p {
+  color: var(--color-text-muted);
+  max-width: var(--measure);
+}

@@ -1,0 +1,87 @@
+name: New or changed event
+description: A model, API or service that shuts down, retires or changes price on a date. A source link is required.
+title: "Event: "
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep the dates right. Every date in Breakdate has a source, so the source link is required.
+
+        **Official** means the date is on the vendor's own page. Anything else (a tracker, a blog post, a forum, an email) is **reported**, and Breakdate shows it as "reported, check vendor".
+  - type: dropdown
+    id: change
+    attributes:
+      label: Is this new, or a fix?
+      options:
+        - A new event
+        - A wrong date or detail in an event Breakdate lists
+        - An event Breakdate lists was cancelled or moved
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date
+      description: The first day it stops working or changes, as YYYY-MM-DD. If the vendor says "after" a date, give that date.
+      placeholder: "YYYY-MM-DD"
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: Provider
+      description: Who runs the model or service, for example OpenAI, Anthropic, Google, Mistral, AWS Bedrock, Azure OpenAI or Heroku.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What happens on that date
+      options:
+        - A model shuts down
+        - An API endpoint or feature stops
+        - A whole service closes
+        - Prices change
+        - A free tier shrinks or ends
+    validations:
+      required: true
+  - type: textarea
+    id: models
+    attributes:
+      label: Models or service
+      description: For models, the exact IDs as the vendor writes them, one per line, with any dated snapshots. For a service or endpoint, its name or path.
+    validations:
+      required: true
+  - type: input
+    id: replacement
+    attributes:
+      label: Replacement the vendor recommends
+      description: Leave this empty if the vendor names none.
+  - type: input
+    id: source
+    attributes:
+      label: Source URL
+      description: The page that states the date. Use the vendor's own page if there is one.
+      placeholder: "https://"
+    validations:
+      required: true
+  - type: dropdown
+    id: confidence
+    attributes:
+      label: Official or reported?
+      options:
+        - Official (the date is on the vendor's own page)
+        - Reported (the date comes from somewhere else)
+    validations:
+      required: true
+  - type: textarea
+    id: quote
+    attributes:
+      label: The sentence on that page that gives the date
+      description: Paste it, so we can find it quickly.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Who is affected, migration notes, fine-tunes, regions or plans.

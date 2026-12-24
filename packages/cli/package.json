@@ -1,0 +1,57 @@
+{
+  "name": "breakdate",
+  "version": "0.1.0",
+  "description": "Find the lines in your code that break when AI models shut down, like gpt-4o, gpt-4o-mini and gpt-4.1 on 14 Jan 2027 per OpenAI's deprecations page, and fix the safe cases.",
+  "license": "MIT",
+  "author": "Lumooo Labs",
+  "homepage": "https://breakdate.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lumooo-labs/breakdate.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/lumooo-labs/breakdate/issues"
+  },
+  "type": "module",
+  "bin": {
+    "breakdate": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "keywords": [
+    "openai",
+    "gpt-4o",
+    "deprecation",
+    "model-retirement",
+    "migration",
+    "gpt-6-luna",
+    "llm",
+    "ai",
+    "gpt-4o-mini",
+    "gpt-4.1",
+    "openai-migration",
+    "fine-tune",
+    "sarif",
+    "github-action"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@breakdate/core": "0.1.0",
+    "@breakdate/data": "0.1.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:e2e": "npm run build && vitest run test/e2e.test.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "prepublishOnly": "npm run typecheck && npm run build && npm test"
+  }
+}

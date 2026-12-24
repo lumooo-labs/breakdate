@@ -1,0 +1,107 @@
+/* One row of a wall planner: 13 week cells, a red block on the day, its date beside it. */
+.strip {
+  position: relative;
+  min-width: 0;
+  height: 3.25rem;
+  background: repeating-linear-gradient(
+    to right,
+    var(--strip-cell, var(--color-sunken)) 0 calc(100% / 13 - 2px),
+    transparent calc(100% / 13 - 2px) calc(100% / 13)
+  );
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.run {
+  position: absolute;
+  inset: auto auto 0 0;
+  height: 4px;
+  background: var(--color-text);
+}
+
+.pin {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1rem;
+  background: var(--block);
+}
+
+/* The label covers the cell gaps behind it, so no line runs through the words. */
+.label {
+  position: absolute;
+  padding-right: var(--space-2);
+  background: var(--strip-cell, var(--color-sunken));
+  top: 0;
+  bottom: 0;
+  display: grid;
+  align-content: center;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.right .label {
+  left: calc(100% + var(--space-2));
+}
+
+.left .label {
+  padding: 0 0 0 var(--space-2);
+  right: calc(100% + var(--space-2));
+  text-align: right;
+}
+
+.label time {
+  font-weight: 600;
+}
+
+.label span {
+  color: var(--tone);
+}
+
+.breaks {
+  --tone: var(--color-breaks);
+  --block: var(--color-breaks-block);
+}
+
+.changes {
+  --tone: var(--color-changes);
+  --block: var(--color-changes-block);
+}
+
+.info {
+  --tone: var(--color-text-muted);
+  --block: var(--color-text);
+}
+
+.none {
+  background: var(--strip-cell, var(--color-sunken));
+}
+
+.empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-inline: var(--space-3);
+  color: var(--color-text-muted);
+}
+
+.scale {
+  position: relative;
+  display: block;
+  height: 1.4em;
+}
+
+.scale span {
+  position: absolute;
+  white-space: nowrap;
+}
+
+@media print {
+  .strip,
+  .pin,
+  .run {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

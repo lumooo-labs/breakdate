@@ -1,0 +1,10 @@
+.wrap {
+  padding-top: var(--space-16);
+  display: grid;
+  gap: var(--space-4);
+}
+
+.owner {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@breakdate/action",
+  "private": true,
+  "version": "0.1.0",
+  "description": "GitHub Action: list the lines that break when AI models shut down, as annotations and a job summary.",
+  "license": "MIT",
+  "author": "Lumooo Labs",
+  "type": "module",
+  "devDependencies": { "@breakdate/core": "0.1.0", "@breakdate/data": "0.1.0", "@actions/core": "^3.0.1" },
+  "scripts": {
+    "build": "tsup",
+    "test": "tsup && vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  }
+}

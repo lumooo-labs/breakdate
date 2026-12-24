@@ -1,0 +1,64 @@
+# Weekly: re-read every vendor page the dataset cites and open ONE issue when a page changed.
+# Never commits and never pushes. The issue is opened (or commented on) by the Breakdate bot app.
+# What to do with the issue: CONTRIBUTING.md, "Add or fix an event".
+name: Check source pages
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-sources
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build @breakdate/data
+        run: npm run build -w @breakdate/data
+
+      # Writes changed=true|false and pages=N to $GITHUB_OUTPUT.
+      - name: Read the source pages
+        id: check
+        run: npm run check-sources -w @breakdate/data -- --out "$GITHUB_WORKSPACE/report.md"
+
+      - uses: actions/create-github-app-token@v3
+        if: steps.check.outputs.changed == 'true'
+        id: bot
+        with:
+          client-id: ${{ vars.BOT_CLIENT_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+          repositories: breakdate
+          permission-issues: write
+
+      - name: Open or update the issue as the bot
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
+        run: |
+          set -euo pipefail
+          repo=lumooo-labs/breakdate
+          open="$(gh issue list --repo "$repo" --label data-freshness --state open --limit 1 --json number --jq '.[0].number // empty')"
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --repo "$repo" --body-file "$GITHUB_WORKSPACE/report.md"
+          else
+            gh issue create --repo "$repo" --title "Source pages changed: week of $(date -u +%F)" --body-file "$GITHUB_WORKSPACE/report.md" --label data-freshness
+          fi

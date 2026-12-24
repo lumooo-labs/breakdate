@@ -1,0 +1,27 @@
+{
+  "name": "@breakdate/core",
+  "version": "0.1.0",
+  "description": "Find the lines in your code that break when AI models shut down, and fix the safe cases. Pure TypeScript, no network.",
+  "license": "MIT",
+  "author": "Lumooo Labs",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@breakdate/data": "0.1.0"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --clean && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  }
+}

@@ -1,0 +1,8 @@
+# Breakdate web app. Owner: web-scaffold.
+.next/
+.data/
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.*
+!.env.example

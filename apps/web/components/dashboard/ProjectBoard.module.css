@@ -1,0 +1,128 @@
+.board {
+  --cols: minmax(11rem, 15rem) minmax(0, 1fr) 10rem;
+  background: var(--color-surface);
+  padding: var(--space-4) clamp(1rem, 2vw, 1.5rem) var(--space-2);
+}
+
+.scale {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.scale > * {
+  grid-column: 2;
+}
+
+.group {
+  padding-block: var(--space-4) var(--space-2);
+}
+
+.group + .group {
+  border-top: var(--rule-strong);
+}
+
+.client {
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  letter-spacing: -0.01em;
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The whole row opens the project; the button on the right sits above that link. */
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: var(--space-2) var(--space-6);
+  align-items: start;
+  padding-block: var(--space-3);
+}
+
+.row + .row {
+  border-top: var(--rule);
+}
+
+.project {
+  min-width: 0;
+  padding-top: var(--space-1);
+  line-height: var(--leading-snug);
+}
+
+.link {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.row:hover .link {
+  text-decoration: underline;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible::after {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.small {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-snug);
+}
+
+.when {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.next {
+  position: relative;
+  display: grid;
+  gap: var(--space-1);
+  justify-items: end;
+  align-content: center;
+  min-height: 3.25rem;
+  text-align: right;
+}
+
+.next > a {
+  z-index: 1;
+}
+
+@media (max-width: 60rem) {
+  .board {
+    --cols: minmax(0, 1fr) auto;
+  }
+
+  .scale {
+    display: none;
+  }
+
+  .when {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .next {
+    min-height: 0;
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "@breakdate/web",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Breakdate site, web checker and hosted dashboard.",
+  "license": "AGPL-3.0-only",
+  "author": "Lumooo Labs",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "NEXT_TELEMETRY_DISABLED=1 next dev",
+    "build": "NEXT_TELEMETRY_DISABLED=1 next build",
+    "start": "NEXT_TELEMETRY_DISABLED=1 next start",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "stripe:setup": "node --env-file-if-exists=.env.local scripts/stripe-setup.ts",
+    "stripe:refund-reservations": "node --env-file-if-exists=.env.local scripts/refund-reservations.ts",
+    "report:example": "node scripts/build-report-example.ts"
+  },
+  "dependencies": {
+    "@breakdate/core": "0.1.0",
+    "@breakdate/data": "0.1.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "drizzle-orm": "^0.45.4",
+    "postgres": "^4.3.0",
+    "@electric-sql/pglite": "^0.6.4",
+    "stripe": "^23.4.0",
+    "jose": "^6.3.1",
+    "@octokit/app": "^16.1.5",
+    "zod": "^4.6.7",
+    "nanotar": "^0.3.0"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.11",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0"
+  }
+}

@@ -1,0 +1,53 @@
+.page {
+  padding-top: var(--space-12);
+  display: grid;
+  gap: var(--space-16);
+}
+
+.block {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: var(--space-3);
+}
+
+.swatch {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.chip {
+  height: 3rem;
+  border: var(--rule);
+  border-radius: var(--radius);
+}
+
+.scale {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.serif {
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-display);
+}

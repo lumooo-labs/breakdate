@@ -1,0 +1,12 @@
+{
+  "siteUrl": "https://breakdate.dev",
+  "alertsPath": "/alerts",
+  "repoUrl": "https://github.com/lumooo-labs/breakdate",
+  "branch": "main",
+  "listPath": "lists/switchlist",
+  "uidDomain": "breakdate.dev",
+  "windowMonths": 12,
+  "recentDays": 30,
+  "modelsPath": "/models",
+  "modelPagesSince": "2026-06-01"
+}

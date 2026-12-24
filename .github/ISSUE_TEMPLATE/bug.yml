@@ -1,0 +1,66 @@
+name: Bug
+description: Something crashed, gave a wrong result, or made a wrong fix.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. For a security problem, do not use this form: see [SECURITY.md](https://github.com/lumooo-labs/breakdate/blob/main/SECURITY.md). For a line flagged by mistake, use the false positive form.
+
+        Remove keys, tokens and private details before you paste anything.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - CLI (npx breakdate)
+        - GitHub Action
+        - Web checker on breakdate.dev
+        - Dashboard on breakdate.dev
+        - Client report
+        - Agent skill
+        - Self-hosted copy of the web app
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: CLI version (`npx breakdate --version`), action tag, or the date you used the site.
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The command you ran, or the page and what you clicked. A small public repo or snippet that shows the problem helps most.
+      placeholder: |
+        1. npx breakdate fix --write
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output or error
+      description: Paste the output. If a fix broke your code, paste the diff from `npx breakdate fix`.
+      render: text
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system and Node.js version (`node --version`), or browser for the site.

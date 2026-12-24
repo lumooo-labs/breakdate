@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or idea
+    url: https://github.com/lumooo-labs/breakdate/discussions
+    about: Ask in GitHub Discussions.
+  - name: Security problem
+    url: https://github.com/lumooo-labs/breakdate/security/advisories/new
+    about: Report it privately. Please do not open a public issue.
+  - name: FAQ
+    url: https://github.com/lumooo-labs/breakdate/blob/main/docs/faq.md
+    about: Common questions about scanning, fixes, privacy, billing and self-hosting.

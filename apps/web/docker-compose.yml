@@ -1,0 +1,58 @@
+# Postgres plus the Breakdate web app, for self-hosting. Owner: web-scaffold.
+# UNTESTED: this compose file has not been run yet. The Dockerfile has: it builds breakdate.dev.
+#
+#   cd apps/web
+#   cp .env.example .env.local          # fill in SESSION_SECRET, ENCRYPTION_KEY and the rest
+#   export POSTGRES_PASSWORD=$(openssl rand -hex 16)
+#   export NEXT_PUBLIC_SITE_URL=https://breakdate.example   # the address people will use
+#   export LEGAL_ENTITY_NAME="..."      # the registered company name, shown on /terms and /privacy
+#   export LEGAL_COUNTRY="..."          # the country whose law governs the terms
+#   docker compose up -d --build        # builds, applies migrations from apps/web/drizzle, starts
+#
+# NEXT_PUBLIC_SITE_URL, LEGAL_ENTITY_NAME and LEGAL_COUNTRY are read when the image is built, so they
+# come from your shell, not from .env.local. After changing one, run docker compose up -d --build.
+# The app listens on 127.0.0.1:3000 only. Put a reverse proxy in front (Caddy, nginx) for HTTPS:
+# production session cookies need it, and per-IP rate limits read the client address your proxy
+# appends to X-Forwarded-For (TRUSTED_PROXY_HOPS, default 1). If the app were reachable directly,
+# any client could write its own X-Forwarded-For and dodge those limits.
+# For a quick look on a private network over plain http, leave NEXT_PUBLIC_SITE_URL empty (no
+# HSTS is sent then) and change the port line to "3000:3000".
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: breakdate
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_DB: breakdate
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U breakdate -d breakdate"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  web:
+    build:
+      context: ../..
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-}
+        LEGAL_ENTITY_NAME: ${LEGAL_ENTITY_NAME:-}
+        LEGAL_COUNTRY: ${LEGAL_COUNTRY:-}
+    restart: unless-stopped
+    env_file:
+      - path: .env.local
+        required: false
+    environment:
+      DATABASE_URL: postgres://breakdate:${POSTGRES_PASSWORD}@db:5432/breakdate
+      NEXT_TELEMETRY_DISABLED: "1"
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata: {}
